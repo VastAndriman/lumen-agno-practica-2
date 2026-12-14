@@ -43,6 +43,7 @@ El agente usa Gemini 3.1 Flash-Lite y Gemini Embedding 2, mediante el SDK nativo
 
 ## Base vectorial y pruebas
 
-ChromaDB persiste en `data/chroma/`. Los documentos se dividen en fragmentos de 1000 caracteres con solapamiento de 150 y se convierten en embeddings Gemini de 3072 dimensiones. Para volver a indexar los archivos de `knowledge_docs/`, ejecuta `python ingest.py`. La colección activa contiene 8 fragmentos de los documentos de prueba y una consulta semántica recuperó pasajes del PDF correspondiente.
+ChromaDB persiste en `data/chroma/`. Los documentos se dividen en fragmentos de 1000 caracteres con solapamiento de 150 y se convierten en embeddings Gemini de 3072 dimensiones. Para volver a indexar los archivos de `knowledge_docs/`, ejecuta `python ingest.py`. La colección activa contiene 10 fragmentos de los documentos de prueba y una consulta semántica recuperó pasajes del PDF correspondiente.
 
 Pruebas realizadas: registro, login, ejecución de un run, lista de sesiones, historial, renombrado, eliminación e indexación.
+
