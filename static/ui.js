@@ -45,6 +45,7 @@ async function loadSessions(){try{const d=await(await api('/api/os/sessions?limi
  const del=document.createElement('button');del.textContent='×';del.title='Eliminar';del.onclick=async()=>{if(!confirm('¿Eliminar esta conversación?'))return;await api('/api/os/sessions/'+encodeURIComponent(s.session_id),{method:'DELETE'});if(sessionId===s.session_id)reset();await loadSessions()};
  row.append(b,rename,del);$('#sessions').append(row)
 })}catch(err){$('#sessions').textContent=err.message}}
-$('#refresh').onclick=loadSessions;loadSessions();
-$('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#upload-status').textContent='Indexando documento…';const fd=new FormData();fd.append('file',f);try{await api('/api/knowledge/upload',{method:'POST',body:fd});$('#upload-status').textContent='✓ '+f.name+' añadido a la biblioteca.'}catch(err){$('#upload-status').textContent='No se pudo cargar: '+err.message}e.target.value=''};
+async function vectorStatus(){try{const d=await(await api('/api/knowledge/status')).json();$('#vector-status').textContent=`ChromaDB · ${d.collection} · ${d.fragments} fragmentos · ${d.dimensions} dimensiones`}catch(e){$('#vector-status').textContent='No se pudo consultar la base vectorial'}}
+$('#refresh').onclick=loadSessions;loadSessions();vectorStatus();
+$('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#upload-status').textContent='Indexando documento…';const fd=new FormData();fd.append('file',f);try{await api('/api/knowledge/upload',{method:'POST',body:fd});$('#upload-status').textContent='✓ '+f.name+' añadido a la biblioteca.';await vectorStatus()}catch(err){$('#upload-status').textContent='No se pudo cargar: '+err.message}e.target.value=''};
 $('#logout').onclick=async()=>{await fetch('/api/logout',{method:'POST'});location.href='/'};

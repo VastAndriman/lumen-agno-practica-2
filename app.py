@@ -213,6 +213,14 @@ async def upload(request: Request, file: UploadFile = File(...)):
         raise HTTPException(500, f"No se pudo indexar el documento: {exc}") from exc
     return {"ok": True, "name": Path(file.filename).name}
 
+@app.get("/api/knowledge/status")
+async def knowledge_status(request: Request):
+    logged_in(request)
+    from agent import knowledge
+    collection = knowledge.vector_db._client.get_collection("historia_gemini_embedding2")
+    return {"collection": collection.name, "fragments": collection.count(),
+            "dimensions": 3072}
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="127.0.0.1", port=7777)
